@@ -44,6 +44,7 @@ pip install -r requirements.txt
 | `python scr/convert_mat_to_edf.py` | `.mat` → 标准 EDF（10 被试） | `edf_data/s1~s10.edf` |
 | `python scr/mne_read_edf.py` | MNE 读 EDF + 分类验证 | 平均 ~93.6% |
 | `python scr/plot_ssvep_spectrum.py` | 各通道 SSVEP 频谱图 | `results/ssvep_spectrum_s6.png` |
+| `python scr/ablation_harmonics.py` | 消融实验: 谐波数 H 对准确率的影响 | `results/ablation_harmonics.png` |
 | `python -m pytest tests -v` | 运行核心算法单元测试 | 4 passed |
 
 ## 结果摘要（10 被试，256 Hz，4.35 s 窗口）
