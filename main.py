@@ -5,6 +5,7 @@ SSVEP 脑电数据处理：预处理 + 标准 CCA 分类
 数据: data/s1.mat, 维度 (目标编号, 通道, 时间点, 试验次数)
 方法: 带通滤波 → CAR 重参考 → 标准化 → CCA(与 12 个频率的谐波参考信号)
 """
+import os
 import numpy as np
 import scipy.io as sio
 import matplotlib.pyplot as plt
@@ -193,7 +194,10 @@ def evaluate_fbcca(X, y, ref_signals, subject_name=''):
 # ==================== 主流程 ====================
 if __name__ == '__main__':
     # ---- 数据预处理 ----
-    data_path = r'E:\ssvep_project\data\s1.mat'
+    PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
+    RESULTS_DIR = os.path.join(PROJECT_ROOT, 'results')
+    os.makedirs(RESULTS_DIR, exist_ok=True)
+    data_path = os.path.join(PROJECT_ROOT, 'data', 's1.mat')
     print("加载 s1：")
     X, y = preprocess(data_path)
 
@@ -217,6 +221,6 @@ if __name__ == '__main__':
     disp.plot(ax=ax, cmap='Blues', colorbar=False)
     ax.set_title(f'CCA 混淆矩阵 (s1, 准确率 {acc:.2%})')
     plt.tight_layout()
-    plt.savefig('cca_confusion_s1.png', dpi=150)
+    plt.savefig(os.path.join(RESULTS_DIR, 'cca_confusion_s1.png'), dpi=150)
     plt.close(fig)
-    print("混淆矩阵已保存: cca_confusion_s1.png")
+    print(f"混淆矩阵已保存: {os.path.join(RESULTS_DIR, 'cca_confusion_s1.png')}")

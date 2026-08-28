@@ -23,7 +23,10 @@ from mne_read_edf import load_edf_epochs_raw   # 复用 EDF/MNE 加载管线
 plt.rcParams['font.sans-serif'] = ['Microsoft YaHei', 'SimHei']
 plt.rcParams['axes.unicode_minus'] = False
 
-EDF_DIR = r'E:\ssvep_project\edf_data'
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESULTS_DIR = os.path.join(PROJECT_ROOT, 'results')
+EDF_DIR = os.path.join(PROJECT_ROOT, 'edf_data')
+os.makedirs(RESULTS_DIR, exist_ok=True)
 SUBJECT = 's6'                    # 信号最好的被试 (100% 准确率)
 Trial_Len, Stim_Start = 1114, 39
 N_EEG = 8
@@ -106,7 +109,7 @@ if __name__ == '__main__':
     fig.suptitle(f'SSVEP 频谱图 — 被试 {SUBJECT} (12 个刺激频率 × 8 通道)',
                  fontsize=14)
     plt.tight_layout()
-    out1 = os.path.join(r'E:\ssvep_project', f'ssvep_spectrum_{SUBJECT}.png')
+    out1 = os.path.join(RESULTS_DIR, f'ssvep_spectrum_{SUBJECT}.png')
     plt.savefig(out1, dpi=150)
     plt.close(fig)
     print(f"已保存: {out1}")
@@ -130,7 +133,7 @@ if __name__ == '__main__':
     ax.set_title(f'各通道在刺激基频处的幅度 (被试 {SUBJECT}) — 对角线应为最亮')
     fig.colorbar(im, ax=ax, label='幅度 (µV)')
     plt.tight_layout()
-    out2 = os.path.join(r'E:\ssvep_project', f'ssvep_channel_response_{SUBJECT}.png')
+    out2 = os.path.join(RESULTS_DIR, f'ssvep_channel_response_{SUBJECT}.png')
     plt.savefig(out2, dpi=150)
     plt.close(fig)
     print(f"已保存: {out2}")

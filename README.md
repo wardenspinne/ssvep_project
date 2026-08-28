@@ -43,7 +43,8 @@ pip install -r requirements.txt
 | `python scr/time_window_analysis.py` | 时间窗-准确率 + ITR 曲线 | 峰值 ~74 bits/min @1.5s |
 | `python scr/convert_mat_to_edf.py` | `.mat` → 标准 EDF（10 被试） | `edf_data/s1~s10.edf` |
 | `python scr/mne_read_edf.py` | MNE 读 EDF + 分类验证 | 平均 ~93.6% |
-| `python scr/plot_ssvep_spectrum.py` | 各通道 SSVEP 频谱图 | `ssvep_spectrum_s6.png` |
+| `python scr/plot_ssvep_spectrum.py` | 各通道 SSVEP 频谱图 | `results/ssvep_spectrum_s6.png` |
+| `python -m pytest tests -v` | 运行核心算法单元测试 | 4 passed |
 
 ## 结果摘要（10 被试，256 Hz，4.35 s 窗口）
 
@@ -70,8 +71,12 @@ pip install -r requirements.txt
 │   ├── mne_read_edf.py          # MNE 读取 + 往返验证
 │   ├── plot_ssvep_spectrum.py   # 各通道 SSVEP 频谱图
 │   └── sanity_check_fbcca.py    # 合成数据算法验证
+├── tests/
+│   ├── conftest.py              # pytest 路径配置
+│   └── test_ssvep.py            # 核心算法单元测试
 ├── data/                   # 原始 .mat（不入库，自行获取）
 ├── edf_data/               # 转换的 EDF（不入库，可重新生成）
+├── results/                # 图表/表格输出（不入库）
 ├── requirements.txt
 ├── LICENSE
 └── README.md

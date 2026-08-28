@@ -15,9 +15,12 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from main import (Freqs, Fs, Harmonics, preprocess, build_reference,
                   cca_rhos_batch, ref_whitening)
 
-DATA_DIR = r'E:\ssvep_project\data'
-OUT_PNG = r'E:\ssvep_project\time_window_analysis.png'
-OUT_CSV = r'E:\ssvep_project\time_window_analysis.csv'
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESULTS_DIR = os.path.join(PROJECT_ROOT, 'results')
+DATA_DIR = os.path.join(PROJECT_ROOT, 'data')
+OUT_PNG = os.path.join(RESULTS_DIR, 'time_window_analysis.png')
+OUT_CSV = os.path.join(RESULTS_DIR, 'time_window_analysis.csv')
+os.makedirs(RESULTS_DIR, exist_ok=True)
 
 N_CLASSES = len(Freqs)
 window_secs = np.arange(0.5, 4.01, 0.5)        # 0.5 ~ 4.0 s（数据最长 4.2s）

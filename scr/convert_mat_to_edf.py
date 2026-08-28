@@ -13,8 +13,9 @@ import numpy as np
 import scipy.io as sio
 import mne
 
-DATA_DIR = r'E:\ssvep_project\data'
-OUT_DIR = r'E:\ssvep_project\edf_data'
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(PROJECT_ROOT, 'data')
+OUT_DIR = os.path.join(PROJECT_ROOT, 'edf_data')
 Fs = 256
 Trial_Len = 1114
 Stim_Start = 39

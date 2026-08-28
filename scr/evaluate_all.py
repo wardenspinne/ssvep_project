@@ -11,9 +11,12 @@ import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from main import Freqs, Fs, Harmonics, preprocess, build_reference, evaluate_cca
 
-DATA_DIR = r'E:\ssvep_project\data'
-OUT_CSV = r'E:\ssvep_project\all_subjects_cca.csv'
-OUT_PNG = r'E:\ssvep_project\acc_per_subject.png'
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESULTS_DIR = os.path.join(PROJECT_ROOT, 'results')
+DATA_DIR = os.path.join(PROJECT_ROOT, 'data')
+OUT_CSV = os.path.join(RESULTS_DIR, 'all_subjects_cca.csv')
+OUT_PNG = os.path.join(RESULTS_DIR, 'acc_per_subject.png')
+os.makedirs(RESULTS_DIR, exist_ok=True)
 
 subject_names = [f's{i}' for i in range(1, 11)]
 accs = []

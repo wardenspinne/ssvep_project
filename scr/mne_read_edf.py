@@ -14,8 +14,9 @@ import mne
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from main import Freqs, Fs, Harmonics, build_reference, evaluate_cca
 
-EDF_DIR = r'E:\ssvep_project\edf_data'
-MAT_DIR = r'E:\ssvep_project\data'
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EDF_DIR = os.path.join(PROJECT_ROOT, 'edf_data')
+MAT_DIR = os.path.join(PROJECT_ROOT, 'data')
 STIM_NAME = 'STI014'
 N_EEG = 8
 Trial_Len = 1114

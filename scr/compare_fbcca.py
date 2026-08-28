@@ -12,9 +12,12 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from main import (Freqs, Fs, Harmonics, preprocess, build_reference,
                   evaluate_cca, evaluate_fbcca)
 
-DATA_DIR = r'E:\ssvep_project\data'
-OUT_CSV = r'E:\ssvep_project\cca_vs_fbcca.csv'
-OUT_PNG = r'E:\ssvep_project\cca_vs_fbcca.png'
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESULTS_DIR = os.path.join(PROJECT_ROOT, 'results')
+DATA_DIR = os.path.join(PROJECT_ROOT, 'data')
+OUT_CSV = os.path.join(RESULTS_DIR, 'cca_vs_fbcca.csv')
+OUT_PNG = os.path.join(RESULTS_DIR, 'cca_vs_fbcca.png')
+os.makedirs(RESULTS_DIR, exist_ok=True)
 
 subject_names = [f's{i}' for i in range(1, 11)]
 acc_cca, acc_fbcca = [], []
