@@ -31,22 +31,6 @@ pip install -r requirements.txt
 
 依赖：`numpy`、`scipy`、`scikit-learn`、`matplotlib`、`mne`、`edfio`
 
-## 使用方法
-
-所有命令在项目根目录执行。
-
-| 命令 | 功能 | 预期输出 |
-|---|---|---|
-| `python main.py` | 单被试 (s1) 完整流程演示 + 混淆矩阵 | 准确率 ~72.8% |
-| `python scr/evaluate_all.py` | 10 被试标准 CCA 评估 | 平均 ~93.5% ± 11.1% |
-| `python scr/compare_fbcca.py` | CCA vs FBCCA 对比 | `cca_vs_fbcca.csv` |
-| `python scr/time_window_analysis.py` | 时间窗-准确率 + ITR 曲线 | 峰值 ~74 bits/min @1.5s |
-| `python scr/convert_mat_to_edf.py` | `.mat` → 标准 EDF（10 被试） | `edf_data/s1~s10.edf` |
-| `python scr/mne_read_edf.py` | MNE 读 EDF + 分类验证 | 平均 ~93.6% |
-| `python scr/plot_ssvep_spectrum.py` | 各通道 SSVEP 频谱图 | `results/ssvep_spectrum_s6.png` |
-| `python scr/ablation_harmonics.py` | 消融实验: 谐波数 H 对准确率的影响 | `results/ablation_harmonics.png` |
-| `python -m pytest tests -v` | 运行核心算法单元测试 | 4 passed |
-
 ## 结果摘要（10 被试，256 Hz，4.35 s 窗口）
 
 | 方法 | 平均准确率 |
