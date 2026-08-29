@@ -21,7 +21,7 @@
 - 每被试 180 个 trial（12 类 × 15 次）
 
 > ⚠️ 数据为第三方研究用途数据，不随仓库分发（见 `.gitignore`）。请自行获取后放入 `data/` 目录。
-> 数据集出处：____________（待补充，若作者有需要请注明引用方式）
+> 数据集出处：https://github.com/mnakanishi/12JFPM_SSVEP/tree/master/data
 
 ## 安装
 
